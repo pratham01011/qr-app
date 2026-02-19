@@ -1,0 +1,293 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+input[type="color"] {
+  width: 100px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+
+body {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Main Container */
+.container {
+    flex: 1;              /* THIS pushes footer down */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Card */
+.card {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #555;
+}
+
+input[type="text"],
+input[type="color"],
+input[type="file"] {
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="color"]:focus {
+    border-color: #66a6ff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(102, 166, 255, 0.3);
+}
+
+/* Upload Section */
+.upload-section {
+    background: #f5f9ff;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.upload-section h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* Color Section */
+.color-section {
+    background: #fff7f0;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.color-section h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.color-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.divider {
+    font-size: 12px;
+    color: #888;
+}
+/* File Upload Container */
+.file-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+/* Hide default input */
+.file-upload input[type="file"] {
+    display: none;
+}
+
+/* Custom upload area */
+.file-label {
+    width: 100%;
+    max-width: 260px;
+    padding: 18px;
+    border-radius: 15px;
+    border: 2px dashed #66a6ff;
+    background: #ffffff;
+    color: #444;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.file-label:hover {
+    background: #eaf3ff;
+    border-color: #4f8dfc;
+    box-shadow: 0 8px 20px rgba(102, 166, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Active click effect */
+.file-label:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(102, 166, 255, 0.2);
+}
+
+/* Selected file name */
+.file-name {
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+    word-break: break-word;
+}
+
+
+/* Button */
+button {
+    padding: 12px;
+    border-radius: 15px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    transition: 0.3s ease;
+    font-size: 15px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* QR Result */
+.result {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.result img {
+    width: 200px;
+    margin-top: 10px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 40px;
+    padding: 25px 20px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Footer inner layout */
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+/* Footer text */
+.site-footer p {
+    font-size: 14px;
+    color: #666;
+}
+
+.site-footer span {
+    font-weight: 600;
+    color: #66a6ff;
+}
+
+/* Social links container */
+.footer-social {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Links */
+.footer-link {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    padding: 6px 12px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.footer-link:hover {
+    background: #eaf3ff;
+    color: #4f8dfc;
+    box-shadow: 0 6px 15px rgba(102, 166, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .card {
+        padding: 20px;
+    }
+
+    .color-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}

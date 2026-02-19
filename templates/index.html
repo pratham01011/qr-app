@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+document.getElementById("image").addEventListener("change", function() {
+    const fileName = this.files.length > 0 
+        ? this.files[0].name 
+        : "No file selected";
+    document.getElementById("fileName").textContent = fileName;
+});
+</script>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>QR Code Generator</h2>
+
+        <!-- IMPORTANT: enctype added -->
+        <form method="POST" enctype="multipart/form-data" class="form">
+
+            <!-- URL -->
+            <div class="form-group">
+                <label>Website URL OR Message</label>
+                <input type="text" name="url" placeholder="https://example.com" required>
+            </div>           
+
+            <!-- Colors -->
+            <div class="color-section">
+                <h3>Customize Colors</h3>
+
+                <div class="color-box">
+                    <label>Light Color</label>
+                    <input type="color" name="color1" value="#ffffff">
+                    <span class="divider">or</span>
+                    <input type="text" name="color_text_1" placeholder="e.g. white or #ffffff">
+                </div>
+
+                <div class="color-box">
+                    <label>Dark Color</label>
+                    <input type="color" name="color2" value="#000000">
+                    <span class="divider">or</span>
+                    <input type="text" name="color_text_2" placeholder="e.g. black or #000000">
+                </div>
+                <h3>OR</h3>
+                    <div class="file-upload">
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <label for="image" class="file-label">Upload Image or GIF</label>
+                    
+                </div>
+
+                    
+            </div>
+
+            <button type="submit">Generate QR Code</button>
+        </form>
+
+        {% if qr %}
+        <div class="result">
+            <img src="data:image/gif;base64,{{ qr }}" alt="QR Code">
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+<footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Designed &amp; Built by <span>Pratham More</span></p>
+        <div class="footer-social">
+          <a
+            href="https://github.com/pratham01011"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://instagram.com/pratham_more_95"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://leetcode.com/u/pratham9595/"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            LeetCode
+          </a>
+          <a
+            href="https://www.linkedin.com/in/pratham-more-1954b1338/"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>
